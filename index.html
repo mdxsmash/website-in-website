@@ -1,31 +1,158 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Roblox Inside Website</title>
+    <title>Website Inside Website</title>
 
     <style>
         html, body {
             margin: 0;
-            width: 100%;
             height: 100%;
-            overflow: hidden;
             background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
         }
 
-        iframe {
+        #topbar {
+            height: 60px;
+            background: #202020;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 12px;
+            overflow-x: auto;
+        }
+
+        button {
+            background: #383838;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 6px;
+            padding: 10px 14px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        button:hover {
+            background: #505050;
+        }
+
+        #viewer {
             width: 100%;
-            height: 100%;
+            height: calc(100% - 60px);
             border: none;
+            background: white;
         }
     </style>
 </head>
 
 <body>
 
-    <iframe
-        src="https://www.roblox.com/"
-        allowfullscreen>
-    </iframe>
+<div id="topbar">
+    <b>Website Inside Website</b>
+
+    <button onclick="loadYouTube()">YouTube</button>
+    <button onclick="loadMaps()">Google Maps</button>
+    <button onclick="loadSpotify()">Spotify</button>
+    <button onclick="loadCodePen()">CodePen</button>
+    <button onclick="loadItchio()">itch.io</button>
+    <button onclick="loadArchive()">Internet Archive</button>
+    <button onclick="loadNeal()">Neal.fun</button>
+    <button onclick="loadWebsim()">Websim</button>
+</div>
+
+<iframe
+    id="viewer"
+    allow="autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture"
+    allowfullscreen>
+</iframe>
+
+<script>
+const viewer = document.getElementById("viewer");
+
+function loadYouTube() {
+    const input = prompt("Paste a YouTube video link or video ID:");
+
+    if (!input) return;
+
+    let id = input;
+
+    if (input.includes("v=")) {
+        id = input.split("v=")[1].split("&")[0];
+    }
+
+    if (input.includes("youtu.be/")) {
+        id = input.split("youtu.be/")[1].split("?")[0];
+    }
+
+    viewer.src = "https://www.youtube.com/embed/" + id;
+}
+
+function loadMaps() {
+    const place = prompt("Enter a place:");
+
+    if (!place) return;
+
+    viewer.src =
+        "https://www.google.com/maps?q=" +
+        encodeURIComponent(place) +
+        "&output=embed";
+}
+
+function loadSpotify() {
+    const url = prompt("Paste a Spotify track/album/playlist URL:");
+
+    if (!url) return;
+
+    const embed = url.replace(
+        "https://open.spotify.com/",
+        "https://open.spotify.com/embed/"
+    );
+
+    viewer.src = embed;
+}
+
+function loadCodePen() {
+    const url = prompt("Paste a CodePen URL:");
+
+    if (!url) return;
+
+    viewer.src = url;
+}
+
+function loadItchio() {
+    const url = prompt("Paste an itch.io HTML5 game URL:");
+
+    if (!url) return;
+
+    viewer.src = url;
+}
+
+function loadArchive() {
+    const url = prompt("Paste an Internet Archive page:");
+
+    if (!url) return;
+
+    viewer.src = url;
+}
+
+function loadNeal() {
+    const url = prompt(
+        "Paste a Neal.fun page, for example https://neal.fun/infinite-craft/"
+    );
+
+    if (!url) return;
+
+    viewer.src = url;
+}
+
+function loadWebsim() {
+    const url = prompt("Paste a Websim creation URL:");
+
+    if (!url) return;
+
+    viewer.src = url;
+}
+</script>
 
 </body>
 </html>
